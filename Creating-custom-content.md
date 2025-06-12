@@ -12,7 +12,7 @@ Inside the "cards" folder is an example card called "example.json". This file ca
 ![image](https://github.com/user-attachments/assets/e09955eb-6c27-4a4c-b062-9c0da57b1f65)
 
 Open the new json file in any text editor to setup the card.
-Each card file contains 7 variables that define that card:
+Each card file contains 11 variables that define that card:
 | Variable  | Definition | Example |
 | ------------- | ------------- | ------------- |
 | cardID  | The internal ID for the card. **Must be unique!**.  | tutorial_card |
@@ -20,14 +20,18 @@ Each card file contains 7 variables that define that card:
 | rarity  | The "rarity" of the card. You must choose from Common, Uncommon, Rare, Super Rare, Ultra Rare, or Secret Rare  | Super Rare |
 | desc  | The flavor-text for the card.  | A tutorial card. |
 | pack  | The "packID" this card can be found in. **Must match to an existing "packID"!**  | base |
-| cardColor  | The color of the card in ARGB format. Can be either in the form of AARRGGBB or an Integer. Use a website like https://argb-int-calculator.netlify.app/ to find the integer value.  | FFFFC800 |
+| backColor  | The color of the card background in ARGB format (AARRGGBB). Normal hex color codes are in the RGB or RGBA format. To convert RGB to ARGB add "FF" in front of it (FF8800 -> FFFF8800). To convert RGBA to ARGB move the last 2 characters to the front (FF8800DD -> DDFF8800).  | FFFF0000 |
+| secondaryColor | The color of the art border and "text" of the card in ARGB format. | FF00FF00 |
+| borderColor | The color of the card border in ARGB format. | FF0000FF |
+| artColor | The color of the "art" of the card in ARGB format. | FFFF00FF |
+| shineColor | The color of the card's shine (if it has one) in ARGB format. NOTE: Even if the card does not have a shine (so common cards) a shine value must still be specific! | FFFFFFFF |
 | weight  | The "weight" of the card in the pack. Or how likely it is to be pulled.  | 50 |
 
-![image](https://github.com/user-attachments/assets/e9ce4ca3-02cc-4dd2-8291-54fd393923e4)
+![image](https://github.com/user-attachments/assets/78ea62d5-46d9-4276-b275-dc31f99fadd6)
 
 Now you can save the file, and you can see your new card in game with /givecard tutorial_card 0 1.
 
-![image](https://github.com/user-attachments/assets/1839c861-3564-481b-a703-3eb84e623e3a)
+![image](https://github.com/user-attachments/assets/0a366435-590d-40a1-ba48-12d07bf891a6)
 
 
 # Creating custom packs
@@ -39,7 +43,7 @@ Creating a custom pack is much the same as creating a custom card. Except you **
 | packName | The display name for the pack. | Tutorial Pack |
 | packColor | The color of the pack in ARGB format. Can be either in the form of AARRGGBB or an Integer. Use a website like https://argb-int-calculator.netlify.app/ to find the integer value. | FF5A00BE |
 
-![image](https://github.com/user-attachments/assets/fe1f8bb9-d970-42f4-adfa-f22cdfc70d1b)
+![image](https://github.com/user-attachments/assets/91ac258a-38f4-436e-aaac-76019d04a7f7)
 
 Now you can save the file, and see your new pack in game with /givepack tutorial_pack 1
 
@@ -47,10 +51,10 @@ Now you can save the file, and see your new pack in game with /givepack tutorial
 
 And we can now go back into our "tutorial_card.json" file and change the pack to "tutorial_pack" so that our tutorial pack gives us our tutorial card.
 
-![image](https://github.com/user-attachments/assets/866ef751-5bc1-41ed-9e41-216a97281c4b)
+![image](https://github.com/user-attachments/assets/ffba44aa-9dab-4418-8c19-00926eb4f3b3)
 
 And now, when we open the tutorial pack in game:
 
-![image](https://github.com/user-attachments/assets/34be197e-b4e3-4b52-9827-75c7e9cb9f14)
+![image](https://github.com/user-attachments/assets/1eb30f89-158d-4cb6-8f1b-ba7360ac3008)
 
 We get 9 tutorial cards! (9 is the default number of cards per pack and this is the only card we've added to the pack in this tutorial).
